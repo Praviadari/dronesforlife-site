@@ -3,157 +3,290 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Drones for Life</title>
-  <meta name="description" content="Building, flying and explaining drones for work that puts people at risk. Notes, builds and flight logs by A. Praveen.">
+  <title>Drones for Life: learn to build and fly FPV drones</title>
+  <meta name="description" content="Learn to build and fly FPV drones: frames, motors and props, flying lessons and India's Drone Rules in plain words. Notes and builds by A. Praveen.">
+  <meta name="theme-color" content="#4677b0">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <meta property="og:title" content="Drones for Life">
-  <meta property="og:description" content="Building, flying and explaining drones for work that puts people at risk.">
-  <meta property="og:image" content="https://dronesforlife.in/assets/logo_1080.png">
-  <meta property="og:url" content="https://dronesforlife.in/">
   <link rel="canonical" href="https://dronesforlife.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Drones for Life">
+  <meta property="og:description" content="Learn to build and fly FPV drones.">
+  <meta property="og:image" content="https://dronesforlife.in/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An FPV drone in flight in evening light, with the name Drones for Life">
+  <meta property="og:url" content="https://dronesforlife.in/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root {
-      --navy: #0E203A; --navy-2: #16345C; --accent: #F08C32;
-      --ink: #1B2430; --muted: #5B6675; --line: #E3E8EF; --bg: #FFFFFF; --soft: #F5F7FA;
-    }
+    /* Barlow Condensed: SIL Open Font License, The Barlow Project Authors. Served from this site. */
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(assets/BarlowCondensed-Bold.woff2) format("woff2"); }
+    :root { --orange: #ff4d12; --ink: #191512; --haze: #e6ecf6; --dusk: #14305a; --white: #fff; --pad: clamp(20px, 5vw, 72px); }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--haze); color: var(--ink); font: 400 18px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+    img, video { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -.005em; line-height: .9; margin: 0; text-wrap: balance; }
+    h2 { font-size: clamp(50px, 7.4vw, 104px); }
+    h3 { font-size: clamp(40px, 4.6vw, 64px); }
+    p { margin: 0; max-width: 36em; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--white); outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink); }
+    .btn { display: inline-block; padding: 14px 26px; background: var(--orange); color: var(--ink); font-weight: 700; font-size: 19px; line-height: 1.3; text-decoration: none; }
+    .btn:hover { background: var(--ink); color: var(--white); }
+    .btn.plain { background: var(--white); }
+    .btn.plain:hover { background: var(--ink); }
+
+    /* First screen */
+    .hero { position: relative; height: min(100svh, 160vw); min-height: 540px; overflow: hidden; background: #7f9fcd; color: var(--white); }
+    .hero picture img, .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; }
+    .hero video { opacity: 0; transition: opacity .4s; }
+    .hero video.on { opacity: 1; }
+    .bar { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px var(--pad); }
+    .bar img { width: 40px; height: 40px; }
+    .bar nav { display: flex; gap: clamp(16px, 3vw, 34px); font-weight: 600; font-size: 17px; }
+    .bar nav a { text-decoration: none; padding: 8px 0; text-shadow: 0 1px 6px rgba(15, 40, 80, .55); }
+    .bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .bar .wide { display: none; }
+    .hero h1 { position: absolute; z-index: 1; left: var(--pad); top: 70px; font-size: 30.5vw; line-height: .82; }
+    .hero h1 span { display: block; font-size: .81em; line-height: .92; }
+    .hero .say { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: 26px; }
+    .hero .say p { font-size: clamp(21px, 5.6vw, 34px); line-height: 1.25; font-weight: 600; margin-bottom: 16px; text-shadow: 0 1px 10px rgba(30, 25, 10, .75); }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, rgba(35, 28, 8, .62)); }
+    .still { position: absolute; z-index: 2; right: var(--pad); bottom: 30px; width: 44px; height: 44px; border: 0; background: rgba(25, 21, 18, .6); color: #fff; cursor: pointer; }
+    .still::before { content: ""; display: block; width: 12px; height: 14px; margin: auto; border: solid #fff; border-width: 0 4px; }
+    .still[aria-pressed="true"]::before { border-width: 7px 0 7px 13px; border-color: transparent transparent transparent #fff; width: 0; height: 0; }
+
+    /* Tilt the camera */
+    .tilt { background: var(--ink); color: var(--white); }
+    .band { background: var(--orange); color: var(--ink); padding: 26px var(--pad) 28px; display: grid; gap: 12px; }
+    .band p { font-size: 20px; line-height: 1.4; }
+    .views { position: relative; }
+    .views figure { position: relative; margin: 0; }
+    .views img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+    .osd { position: absolute; left: var(--pad); top: 20px; font: 700 clamp(18px, 2.2vw, 30px)/1.25 Consolas, ui-monospace, Menlo, monospace; color: #fff; -webkit-text-stroke: 6px #000; paint-order: stroke fill; white-space: pre; }
+    .views figure + figure { border-top: 10px solid var(--orange); }
+    .js .views figure + figure { display: none; }
+    .control { display: none; padding: 22px var(--pad) 30px; }
+    .js .control { display: grid; gap: 10px; }
+    .control label { font-weight: 700; font-size: 20px; }
+    .control input { width: 100%; height: 44px; margin: 0; accent-color: var(--orange); cursor: ew-resize; }
+    .control output { font-size: 19px; min-height: 3.1em; max-width: 36em; }
+
+    /* What you learn */
+    .learn { padding: clamp(60px, 9vw, 120px) 0 0; }
+    .learn header { padding: 0 var(--pad) clamp(30px, 4vw, 52px); display: grid; gap: 16px; }
+    .learn header p { font-size: 20px; }
+    .tiles { display: grid; }
+    .tiles article { position: relative; overflow: hidden; height: 118vw; max-height: 660px; color: var(--white); background: #6b6a2a; }
+    .tiles img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tiles article::after { content: ""; position: absolute; inset: auto 0 0; height: 66%; background: linear-gradient(transparent, rgba(22, 18, 6, .84) 62%); }
+    .tiles div { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: 28px; display: grid; gap: 10px; }
+
+    /* Films */
+    .watch { background: var(--dusk); color: var(--white); padding: clamp(60px, 9vw, 120px) 0; }
+    .watch header { padding: 0 var(--pad) 34px; display: grid; gap: 16px; }
+    .reels { list-style: none; margin: 0; padding: 0 var(--pad) 8px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); }
+    .reels li { flex: 0 0 min(74vw, 320px); scroll-snap-align: start; }
+    .reels video { width: 100%; aspect-ratio: 9 / 16; background: #000; object-fit: cover; }
+    .reels p { margin-top: 14px; }
+
+    /* About */
+    .about { background: var(--haze); display: grid; }
+    .about > img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 78%; }
+    .about div { padding: clamp(44px, 6vw, 96px) var(--pad) clamp(60px, 7vw, 110px); display: grid; gap: 20px; align-content: center; }
+    .about dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 22px; }
+    .about dt { font-weight: 700; }
+    .about dd { margin: 0; }
+
+    /* Safety */
+    .safe { background: var(--ink); color: var(--white); padding: clamp(60px, 9vw, 120px) var(--pad); display: grid; gap: 26px; }
+    .safe p { font-size: 20px; }
+    .zones { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 6px 0; padding: 0; color: var(--ink); font: 700 clamp(28px, 5vw, 64px)/1 "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif; }
+    .zones li { padding: clamp(40px, 8vw, 110px) 14px 12px; }
+    .zones li:nth-child(1) { background: #58c26b; } .zones li:nth-child(2) { background: #ffd23c; } .zones li:nth-child(3) { background: #ff6a5c; }
+
+    /* Contact */
+    .contact { position: relative; overflow: hidden; color: var(--white); background: #6d5b52; }
+    .contact > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+    .contact::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgba(22, 32, 60, .62), rgba(22, 32, 60, .4) 45%, transparent 70%); }
+    .contact > div { position: relative; z-index: 2; min-height: 620px; padding: clamp(60px, 9vw, 120px) var(--pad); display: grid; gap: 20px; align-content: start; justify-items: start; }
+    .contact p { font-size: 21px; font-weight: 600; }
+    .contact nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    footer { background: var(--ink); color: #d8d3cc; padding: 28px var(--pad) 36px; font-size: 16px; display: grid; gap: 6px; }
+    footer p { max-width: 60em; }
+
+    @media (min-width: 700px) {
+      .bar .wide { display: inline; }
+      .tiles { grid-template-columns: 7fr 5fr; }
+      .tiles article { height: clamp(460px, 46vw, 660px); }
+      .tiles article:nth-child(2) img { object-position: 50% 88%; } .tiles article:nth-child(3) { order: 4; } .tiles article:nth-child(4) { order: 3; }
+      .views img { aspect-ratio: 16 / 9; max-height: 78vh; }
+      .control { grid-template-columns: 1fr; padding-bottom: 44px; }
+      .reels { overflow: visible; display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); gap: clamp(18px, 3vw, 44px); }
+      .about { grid-template-columns: 5fr 7fr; }
+      .about > img { aspect-ratio: auto; min-height: 560px; }
     }
-    a { color: var(--navy-2); }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-    header { background: linear-gradient(135deg, var(--navy-2), var(--navy)); color: #fff; }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; }
-    .brand img { width: 36px; height: 36px; }
-    nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-    nav ul a { color: #D6E0EC; text-decoration: none; font-size: 15px; }
-    nav ul a:hover { color: #fff; }
-    .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: 56px 0 72px; }
-    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin: 0 0 16px; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { color: #D6E0EC; font-size: 18px; margin: 0 0 28px; max-width: 34em; }
-    .hero img { width: 100%; max-width: 320px; justify-self: center; }
-    .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600; text-decoration: none; }
-    .btn-primary { background: var(--accent); color: #1B1206; }
-    .btn-ghost { color: #fff; border: 1px solid #5C7799; margin-left: 10px; }
-
-    section { padding: 64px 0; }
-    section.alt { background: var(--soft); }
-    h2 { font-size: 28px; margin: 0 0 8px; color: var(--navy); }
-    .lead { color: var(--muted); margin: 0 0 32px; max-width: 42em; }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--navy); }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-    .card .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em;
-                 color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .facts { list-style: none; padding: 0; margin: 0; }
-    .facts li { padding: 10px 0; border-bottom: 1px solid var(--line); }
-    .facts b { color: var(--navy); }
-    .note { border-left: 4px solid var(--accent); background: #fff; padding: 16px 20px; border-radius: 0 8px 8px 0; }
-
-    footer { background: var(--navy); color: #AFC0D4; padding: 32px 0; font-size: 14px; }
-    footer a { color: #fff; }
-    .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-      .two { grid-template-columns: 1fr; }
+    @media (min-width: 1000px) {
+      .band { grid-template-columns: auto 1fr; gap: 48px; align-items: center; }
+      .control { grid-template-columns: 1.3fr 1fr; column-gap: 60px; align-items: start; }
+      .control label { grid-column: 1; } .control input { grid-column: 1; } .control output { grid-column: 2; grid-row: 1 / 3; align-self: center; min-height: 0; }
     }
-    @media (max-width: 640px) {
-      nav ul { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 32px 0 48px; }
-      .hero img { max-width: 180px; order: -1; }
-      .grid { grid-template-columns: 1fr; }
-      .btn-ghost { margin: 10px 0 0; }
-      section { padding: 48px 0; }
+    @media (min-aspect-ratio: 1/1) {
+      .hero { height: 100svh; max-height: 62vw; min-height: 420px; }
+      .hero picture img, .hero video { object-position: 100% 60%; }
+      .hero h1 { top: clamp(76px, 15vh, 150px); font-size: min(15.5vw, 34vh); }
+      .hero .say { right: auto; bottom: clamp(28px, 8vh, 76px); }
+      .hero .say p { font-size: clamp(23px, 2.5vw, 34px); }
     }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero video { display: none; } }
   </style>
+  <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <nav>
-        <a class="brand" href="#"><img src="assets/logo.svg" alt="">Drones for Life</a>
-        <ul>
-          <li><a href="#share">What I share</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#rules">Flying safely</a></li>
-          <li><a href="#follow">Follow</a></li>
-        </ul>
+  <header class="hero" id="top">
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" srcset="assets/hero.webp" width="1600" height="900">
+      <img src="assets/hero_phone.webp" width="900" height="1440" fetchpriority="high" alt="An FPV drone with orange propellers hovering in evening light above a line of trees">
+    </picture>
+    <div class="bar">
+      <img src="assets/logo.svg" width="40" height="40" alt="">
+      <nav aria-label="Main">
+        <a class="wide" href="#learn">Learn</a>
+        <a href="#watch">Watch</a>
+        <a class="wide" href="#about">About</a>
+        <a href="#safety">Safety</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="hero">
-        <div>
-          <h1>Drones for the jobs that <span>put people at risk</span></h1>
-          <p>I build, fly and explain drones: how a frame is designed, how motors and props are sized, and how to fly within India's Drone Rules. Notes and builds, shared as I learn.</p>
-          <a class="btn btn-primary" href="https://www.instagram.com/dronesforlife.in/" rel="noopener">Follow on Instagram</a>
-          <a class="btn btn-ghost" href="#share">See what I share</a>
-        </div>
-        <img src="assets/logo.svg" alt="Drones for Life logo: a quadcopter seen from above">
-      </div>
+    </div>
+    <h1>Drones <span>for life</span></h1>
+    <div class="say">
+      <p>Learn to build and fly FPV drones.</p>
+      <a class="btn" href="https://www.instagram.com/dronesforlife.in/" rel="noopener">Follow on Instagram</a>
     </div>
   </header>
 
   <main>
-    <section id="share">
-      <div class="wrap">
-        <h2>What I share</h2>
-        <p class="lead">Practical drone engineering, explained simply. Everything here is my own build or from public sources.</p>
-        <div class="grid">
-          <div class="card"><span class="tag">Build</span><h3>Frame design</h3><p>Arm length, layout (True-X, Stretched-X), materials, and why a frame cracks where it does.</p></div>
-          <div class="card"><span class="tag">Size</span><h3>Motors &amp; props</h3><p>Thrust-to-weight, KV, cell count and prop size: picking a propulsion set that matches the job.</p></div>
-          <div class="card"><span class="tag">Fly</span><h3>Flight logs</h3><p>Test flights, tuning notes and what went wrong, so you can skip my mistakes.</p></div>
-          <div class="card"><span class="tag">Learn</span><h3>Rules made simple</h3><p>Drone Rules 2021, Digital Sky, UIN and the Remote Pilot Certificate, in plain words.</p></div>
-        </div>
+    <section class="tilt" aria-labelledby="tilt-h">
+      <div class="band">
+        <h2 id="tilt-h">Tilt the camera</h2>
+        <p>FPV is first-person view: you fly by the picture from the drone's own camera. How far that camera is tilted up decides what you see.</p>
+      </div>
+      <div class="views">
+        <figure><img id="view" src="assets/tilt_10.webp" width="1200" height="677" loading="lazy" alt="View from a hovering drone with the camera tilted 10 degrees: a field, two race gates and the horizon"><figcaption class="osd" id="osd">TILT   10°
+GROUND YES</figcaption></figure>
+        <figure><img src="assets/tilt_40.webp" width="1200" height="677" loading="lazy" alt="The same hover with the camera tilted 40 degrees: only sky"><figcaption class="osd">TILT   40°
+GROUND NO</figcaption></figure>
+      </div>
+      <div class="control">
+        <label for="deg">Drag to tilt. The drone stays in the same hover.</label>
+        <input id="deg" type="range" min="10" max="40" step="5" value="10" aria-describedby="tip">
+        <output id="tip" for="deg">New to FPV? Start at 10 to 15 degrees and raise it a little at a time.</output>
       </div>
     </section>
 
-    <section id="about" class="alt">
-      <div class="wrap two">
-        <div>
-          <h2>About</h2>
-          <p>I'm A. Praveen, a mechanical engineer from Visakhapatnam, now in Hyderabad. I started building drones in college and won 2nd prize at Aviskara 2023 (Raghu Engineering College) with a drone inspection project.</p>
-          <p>Drones for Life is my personal project: a place to learn in public and to show how drones can take people out of dangerous work.</p>
-        </div>
-        <ul class="facts">
-          <li><b>Since</b> 2023</li>
-          <li><b>Based in</b> Hyderabad, India</li>
-          <li><b>Focus</b> Multirotor design, propulsion sizing, safe flying</li>
-          <li><b>Status</b> Personal project, not a registered company</li>
-        </ul>
+    <section class="learn" id="learn">
+      <header>
+        <h2>What you learn here</h2>
+        <p>Practical drone engineering, explained simply, from my own work and public sources.</p>
+      </header>
+      <div class="tiles">
+        <article><img src="assets/frame.webp" width="1200" height="900" loading="lazy" alt="Drone seen from above: four carbon arms in an X"><div><h3>Frame design</h3><p>Arm length, layout (True-X, Stretched-X), materials, and why a frame cracks where it does.</p></div></article>
+        <article><img src="assets/motor.webp" width="900" height="1125" loading="lazy" alt="Close view of one motor with an orange propeller"><div><h3>Motors and props</h3><p>Thrust-to-weight, KV, cell count and prop size: picking a propulsion set that matches the job.</p></div></article>
+        <article><img src="assets/pilot_view.webp" width="900" height="1125" loading="lazy" alt="Pilot's view, tilted, flying low over grass towards a race gate"><div><h3>Flight logs</h3><p>Test flights, tuning notes and what went wrong, so you can skip my mistakes.</p></div></article>
+        <article><img src="assets/ground.webp" width="1200" height="900" loading="lazy" alt="Drone with red motors hovering low over a field, seen from the front"><div><h3>Rules made simple</h3><p>Drone Rules 2021, Digital Sky, UIN and the Remote Pilot Certificate, in plain words.</p></div></article>
       </div>
     </section>
 
-    <section id="rules">
-      <div class="wrap">
-        <h2>Flying safely</h2>
-        <p class="lead">Every flight shown here follows India's Drone Rules, 2021.</p>
-        <div class="note">
-          Drones over 250 g need a Unique Identification Number (UIN) on Digital Sky, and their pilot a Remote Pilot Certificate from a DGCA-authorised school. Always check the Digital Sky airspace map (green, yellow, red zones) before you fly. Build notes on this site are for learning; they are not a certification that a design is safe to fly.
-        </div>
+    <section class="watch" id="watch">
+      <header>
+        <h2>Three short lessons</h2>
+        <p>Each shows one mistake and how to fly it right. They start silent; turn the sound on for the voice.</p>
+      </header>
+      <ul class="reels">
+        <li><video controls muted playsinline preload="none" poster="assets/next_gate.webp" width="540" height="960" aria-label="Lesson: look at the next gate"><source src="assets/next_gate.mp4" type="video/mp4"></video><p>Clipped the gate? You may have looked at it too late. Pass one gate, look at the next.</p></li>
+        <li><video controls muted playsinline preload="none" poster="assets/turn_height.webp" width="540" height="960" aria-label="Lesson: hold your height in a turn"><source src="assets/turn_height.mp4" type="video/mp4"></video><p>You rolled into the turn and the drone sank. Roll in and add throttle.</p></li>
+        <li><video controls muted playsinline preload="none" poster="assets/power_loop.webp" width="540" height="960" aria-label="Lesson: throttle in a power loop"><source src="assets/power_loop.mp4" type="video/mp4"></video><p>Upside down, the motors push you at the ground. Ease off over the top of a power loop.</p></li>
+      </ul>
+    </section>
+
+    <section class="about" id="about">
+      <img src="assets/own_quad.webp" width="900" height="1125" loading="lazy" alt="Drone with red motors, dark propellers and an orange battery, nose towards you">
+      <div>
+        <h2>Drones for the jobs that put people at risk</h2>
+        <p>I'm A. Praveen, a mechanical engineer from Visakhapatnam, now in Hyderabad. I started building drones in college and won 2nd prize at Aviskara 2023 (Raghu Engineering College) with a drone inspection project.</p>
+        <p>Drones for Life is my personal project: a place to learn in public and to show how drones can take people out of dangerous work. I build, fly and explain drones: how a frame is designed, how motors and props are sized, and how to fly within India's Drone Rules.</p>
+        <dl>
+          <dt>Since</dt><dd>2023</dd>
+          <dt>Based in</dt><dd>Hyderabad, India</dd>
+          <dt>Focus</dt><dd>Multirotor design, propulsion sizing, safe flying</dd>
+          <dt>Status</dt><dd>Personal project, not a registered company</dd>
+        </dl>
       </div>
     </section>
 
-    <section id="follow" class="alt">
-      <div class="wrap">
+    <section class="safe" id="safety">
+      <h2>Flying safely</h2>
+      <p>Fly within India's Drone Rules, 2021.</p>
+      <p>Always check the Digital Sky airspace map (green, yellow, red zones) before you fly.</p>
+      <ul class="zones" aria-hidden="true"><li>Green</li><li>Yellow</li><li>Red</li></ul>
+      <p>Drones over 250 g need a Unique Identification Number (UIN) on Digital Sky, and their pilot a Remote Pilot Certificate from a DGCA-authorised school.</p>
+      <p>Build notes on this site are for learning; they are not a certification that a design is safe to fly.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <img src="assets/evening.webp" width="1080" height="1350" loading="lazy" alt="">
+      <div>
         <h2>Follow along</h2>
-        <p class="lead">New builds and notes go up on Instagram first. For anything else, write to me.</p>
-        <a class="btn btn-primary" href="https://www.instagram.com/dronesforlife.in/" rel="noopener">Instagram</a>
-        <a class="btn" style="border:1px solid var(--line);color:var(--navy);margin-left:10px" href="mailto:unavydronesforlife@gmail.com">Email</a>
+        <p>New lessons and notes go up on Instagram. For anything else, write to me.</p>
+        <nav aria-label="Contact">
+          <a class="btn" href="https://www.instagram.com/dronesforlife.in/" rel="noopener">Follow on Instagram</a>
+          <a class="btn plain" href="mailto:unavydronesforlife@gmail.com">Email me</a>
+        </nav>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap foot">
-      <span>&copy; 2026 A. Praveen · Drones for Life (personal project)</span>
-      <span>This site uses no cookies or trackers and collects no personal data.</span>
-    </div>
+    <p>&copy; 2026 A. Praveen, Drones for Life (personal project)</p>
+    <p>The drone pictures and films on this page are my own 3D animation, not photos or flight footage.</p>
+    <p>This site uses no cookies or trackers and collects no personal data.</p>
   </footer>
+
+  <script>
+    (function () {
+      var deg = document.getElementById('deg'), view = document.getElementById('view'), osd = document.getElementById('osd'), tip = document.getElementById('tip'), warm = false;
+      function preload() { if (warm) return; warm = true; for (var a = 15; a <= 40; a += 5) new Image().src = 'assets/tilt_' + a + '.webp'; }
+      ['pointerenter', 'focus', 'touchstart'].forEach(function (e) { deg.addEventListener(e, preload, { passive: true }); });
+      function show() {
+        var a = +deg.value, ground = a < 30; // this camera sees 29 degrees below its centre line
+        view.src = 'assets/tilt_' + a + '.webp';
+        view.alt = 'View from a hovering drone with the camera tilted ' + a + ' degrees: ' + (ground ? 'the ground is in view' : 'only sky');
+        osd.textContent = 'TILT   ' + a + '°\nGROUND ' + (ground ? 'YES' : 'NO');
+        deg.setAttribute('aria-valuetext', a + ' degrees');
+        tip.textContent = a <= 15 ? 'New to FPV? Start at 10 to 15 degrees and raise it a little at a time.'
+          : ground ? 'The ground is slipping out of the picture.'
+          : 'Only sky. Pitch forward and the ground comes back, and so does your speed.';
+      }
+      deg.addEventListener('input', show);
+      if (deg.value !== '10') show();
+
+      var films = document.querySelectorAll('.reels video');
+      films.forEach(function (v) { v.muted = true; v.addEventListener('play', function () { films.forEach(function (o) { if (o !== v) o.pause(); }); }); });
+
+      // Hover loop: only after the page has loaded, never with reduced motion or data saver
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData;
+      if (!calm && !save) addEventListener('load', function () {
+        var hero = document.querySelector('.hero'), v = document.createElement('video'), b = document.createElement('button'), held = false;
+        v.muted = v.loop = v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+        v.src = matchMedia('(min-aspect-ratio: 1/1)').matches ? 'assets/hero.mp4' : 'assets/hero_phone.mp4';
+        v.addEventListener('playing', function () { v.className = 'on'; hero.appendChild(b); }, { once: true });
+        b.className = 'still'; b.type = 'button'; b.setAttribute('aria-label', 'Pause the moving picture'); b.setAttribute('aria-pressed', 'false');
+        b.onclick = function () { held = !held; b.setAttribute('aria-pressed', held); held ? v.pause() : v.play(); };
+        hero.querySelector('picture').after(v);
+        new IntersectionObserver(function (e) { if (e[0].isIntersecting && !held) v.play().catch(function () {}); else v.pause(); }).observe(hero);
+      });
+    })();
+  </script>
 </body>
 </html>
